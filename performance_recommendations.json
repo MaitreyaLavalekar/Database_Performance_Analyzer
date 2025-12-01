@@ -1,0 +1,47 @@
+{
+  "db_type": "postgresql",
+  "timestamp": "2025-12-01T16:44:14.142910",
+  "recommendations": [
+    {
+      "type": "slow_query",
+      "severity": "high",
+      "description": "Avg time 3.5s",
+      "query": "SELECT * FROM users"
+    },
+    {
+      "type": "slow_query",
+      "severity": "high",
+      "description": "Avg time 1.2s",
+      "query": "UPDATE orders SET status=\"shipped\""
+    },
+    {
+      "type": "missing_index",
+      "severity": "medium",
+      "table": "public.orders",
+      "description": "High sequential scans",
+      "suggestion": "Consider adding indexes"
+    },
+    {
+      "type": "missing_index",
+      "severity": "medium",
+      "table": "public.customers",
+      "description": "High sequential scans",
+      "suggestion": "Consider adding indexes"
+    },
+    {
+      "type": "table_bloat",
+      "severity": "high",
+      "table": "public.orders",
+      "description": "15.5% dead tuples",
+      "suggestion": "VACUUM ANALYZE public.orders;"
+    },
+    {
+      "type": "unused_index",
+      "severity": "low",
+      "index": "idx_customers_name",
+      "table": "public.customers",
+      "description": "Potentially unused index",
+      "suggestion": "DROP INDEX public.idx_customers_name;"
+    }
+  ]
+}
